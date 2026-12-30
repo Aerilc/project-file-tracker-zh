@@ -67,6 +67,9 @@ public sealed class MapCanvas : FrameworkElement
     /// <summary>The project hue key (Project1 to Project5) of each project on the map, for its swatch.</summary>
     public Dictionary<long, string> Hues { get; set; } = new();
 
+    /// <summary>便笺：贴在地图空白处（双击空白添加，工作台里删除）。</summary>
+    public List<StickyNote> Stickies { get; set; } = new();
+
     /// <summary>The part that can be seen, in the map's own measure.</summary>
     public Rect InSight { get => _inSight; set { _inSight = value; InvalidateVisual(); } }
     public int Selected { get => _selected; set { _selected = value; InvalidateVisual(); } }
@@ -296,6 +299,17 @@ public sealed class MapCanvas : FrameworkElement
         for (var i = first; i < end; i++) Lines(dc, pen, i);
         Way(dc);
         for (var i = first; i < end; i++) Node(dc, i);
+        foreach (var sticky in Stickies)
+        {
+            var rect = new Rect(sticky.X, sticky.Y, 180, 64);
+            if (!rect.IntersectsWith(_inSight)) continue;
+            dc.DrawRoundedRectangle(Paint("Surface"), Stroke("SoonRing", 1), rect, 10, 10);
+            var text = new FormattedText(sticky.Body, System.Globalization.CultureInfo.CurrentCulture,
+                FlowDirection.LeftToRight, new Typeface(Ui.Font("UiFont"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal),
+                12.5, Paint("Ink"), VisualTreeHelper.GetDpi(this).PixelsPerDip)
+            { MaxTextWidth = 164, MaxTextHeight = 48, Trimming = TextTrimming.CharacterEllipsis };
+            dc.DrawText(text, new Point(rect.X + 8, rect.Y + 8));
+        }
     }
 
     private static double Middle(Rect r) => r.Y + r.Height / 2;
@@ -527,7 +541,7 @@ public sealed partial class MapView : Grid
     private bool _showAll;                      // every project on the map, or only the one in focus
     private bool _started;
     private (Point Mouse, double X, double Y)? _drag;
-    private const string HintText = "单击项目可打开或关闭 · 双击可打开文件 · " +
+    private const string HintText = "单击选中 · 双击打开文件 · 双击空白贴便笺 · ? 快捷键 · " +
         "将文件或文件夹拖到文件夹上移动，Ctrl 复制 · 拖动空白处查看周围 · Ctrl+滚轮缩放";
     private readonly TextBlock _hint = new(); // also says, while dragging, where a drop would go
 
@@ -670,6 +684,8 @@ public sealed partial class MapView : Grid
             return branch;
         }).ToList();
 
+        _canvas.Stickies = _selected?.ProjectId is { } pid ? t.Workspace.Stickies(pid)
+            : projects.Count > 0 ? t.Workspace.Stickies(projects[0].Id) : new();
         var before = Selected?.Entry.FullPath;
         var layout = MapLayout.Arrange(branches);
         _canvas.Show(layout);
@@ -875,6 +891,15 @@ public sealed partial class MapView : Grid
             if (modifiers != ModifierKeys.None && !onArrow && e.ClickCount == 1 && Extend(i, modifiers)) return;
             Click(i, e.ClickCount, onArrow);
             if (modifiers == ModifierKeys.None && !onArrow && e.ClickCount == 1) PressItem(key, at, false);
+            return;
+        }
+        if (e.ClickCount == 2 && _selected?.ProjectId is { } projectId)
+        {
+            e.Handled = true;
+            var dialog = new FormDialog("贴便笺", 420);
+            var body = dialog.AddText("便笺内容", "", true);
+            if (dialog.Run(() => _session.Tracker.Workspace.AddSticky(projectId, at.X, at.Y, body.Text), "贴上"))
+                Load();
             return;
         }
         _drag = (e.GetPosition(_scroll), _scroll.HorizontalOffset, _scroll.VerticalOffset);

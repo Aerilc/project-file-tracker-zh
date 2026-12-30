@@ -1708,6 +1708,48 @@ var tests = new List<(string Name, Action<World> Body)>
         Check.Equal(ItemStatus.Missing, w.Folder("备注").Status); // a folder that is gone is left out
         Check.Equal(0, w.T.Charts.TopFolders(w.T.Projects.Create("空", Path.Combine(w.Base, "empty")).Id).Sum(f => f.Files));
     }),
+    ("W1 Lunar calendar, festivals and next holiday", w =>
+    {
+        Check.Equal("正月初一", Lunar.Text(new DateOnly(2026, 2, 17)));
+        Check.Equal("春节", Lunar.Festival(new DateOnly(2026, 2, 17)));
+        Check.Equal("八月十五", Lunar.Text(new DateOnly(2026, 9, 25)));
+        var (name, days) = Lunar.NextHoliday(new DateOnly(2026, 12, 30));
+        Check.True(name == "元旦" && days == 2, name + days);
+    }),
+    ("W2 Knowledge pages with @ references and backlinks", w =>
+    {
+        var a = w.T.Workspace.SavePage(null, w.Id, "政策口径", "见 @申报流程");
+        var b = w.T.Workspace.SavePage(null, w.Id, "申报流程", "第一步");
+        Check.Equal("申报流程", WorkspaceService.References(a.Body).Single());
+        Check.Equal("政策口径", w.T.Workspace.Backlinks(b).Single().Title);
+        w.T.Workspace.SavePage(a.Id, w.Id, "政策口径", "改版");
+        Check.Equal(0, w.T.Workspace.Backlinks(b).Count);
+        w.T.Workspace.DeletePage(b.Id);
+        Check.Equal(1, w.T.Workspace.Pages(w.Id).Count);
+    }),
+    ("W3 Library entries, status and referenced-by", w =>
+    {
+        w.Write("输入资料/办法.pdf", "x"); w.Scan();
+        var f = w.File("办法.pdf");
+        var e = w.T.Workspace.SaveLibrary(null, w.Id, f.Id, "认定办法", "政策文件", "现行", "");
+        Check.True(e.FilePath.EndsWith("办法.pdf"));
+        w.T.Workspace.SavePage(null, w.Id, "笔记", "依据 @认定办法");
+        Check.Equal("笔记", w.T.Workspace.LibraryReferencedBy(e).Single().Title);
+        var old = w.T.Workspace.SaveLibrary(e.Id, w.Id, f.Id, "认定办法", "政策文件", "被替代", "");
+        Check.Equal("被替代", old.Status);
+        w.T.Workspace.DeleteLibrary(e.Id);
+        Check.Equal(0, w.T.Workspace.Library(w.Id).Count);
+    }),
+    ("W4 Sticky notes and inbox folder hide temp files", w =>
+    {
+        var s = w.T.Workspace.AddSticky(w.Id, 120, 80, "记得复核");
+        Check.Equal("记得复核", w.T.Workspace.Stickies(w.Id).Single().Body);
+        w.T.Workspace.DeleteSticky(s.Id);
+        var inbox = WorkspaceService.EnsureInbox(w.Project);
+        System.IO.File.WriteAllText(Path.Combine(inbox, "待整理.txt"), "x");
+        System.IO.File.WriteAllText(Path.Combine(inbox, "~$待整理.txt"), "x");
+        Check.Equal(1, WorkspaceService.InboxFiles(w.Project).Count);
+    }),
 };
 
 var failed = 0;

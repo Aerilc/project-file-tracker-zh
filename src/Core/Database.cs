@@ -125,6 +125,17 @@ public static class Database
         Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES Project(Id), Kind TEXT NOT NULL, EnteredDate TEXT NOT NULL,
         RecordedAtUtc TEXT NOT NULL, TrackedFileId INTEGER REFERENCES TrackedFile(Id), CorrectsId INTEGER REFERENCES DatedEvent(Id));
 
+    CREATE TABLE IF NOT EXISTS KnowledgePage(
+        Id INTEGER PRIMARY KEY, ProjectId INTEGER REFERENCES Project(Id), Title TEXT NOT NULL, Body TEXT NOT NULL,
+        UpdatedUtc TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS LibraryEntry(
+        Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES Project(Id),
+        TrackedFileId INTEGER REFERENCES TrackedFile(Id), Title TEXT NOT NULL, Category TEXT NOT NULL,
+        Status TEXT NOT NULL, Note TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS StickyNote(
+        Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES Project(Id), X TEXT NOT NULL, Y TEXT NOT NULL,
+        Body TEXT NOT NULL);
+
     CREATE INDEX IF NOT EXISTS IxFile ON TrackedFile(ProjectId);
     CREATE INDEX IF NOT EXISTS IxFolder ON Folder(ProjectId);
     CREATE INDEX IF NOT EXISTS IxNote ON Note(TargetType, TargetId);

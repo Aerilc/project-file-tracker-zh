@@ -55,6 +55,9 @@ public sealed class MainWindow : Window
     private readonly MapView _map;
     private readonly SearchView _results;
     private readonly TimelineView _timeline;
+    private readonly TabItem _workTab;
+    private readonly TabItem _knowledgeTab;
+    private readonly TabItem _libraryTab;
     private readonly TabItem _mapTab;
     private readonly TabItem _overviewTab;
     private readonly TabItem _emailsTab;
@@ -95,20 +98,23 @@ public sealed class MainWindow : Window
         _map = new MapView(_session);
         _results = new SearchView(_session, Reveal) { Visibility = Visibility.Collapsed };
         _timeline = new TimelineView(_session);
+        _workTab = Tab("\uE80F", "工作台", new WorkbenchView(_session));
         _mapTab = Tab("\uE8B7", "地图", _map);
         // The Overview scrolls by itself, and puts its buttons in the project bar.
-        _overviewTab = Tab("\uE80F", "概览", new OverviewView(_session)
+        _overviewTab = Tab("\uE8F1", "概览", new OverviewView(_session)
         {
             NewProject = NewProject, AddExisting = AddExistingProject,
             Settings = menu => { Ui.Entry(menu, "模板文件夹…", TemplateSettings); Ui.Entry(menu, "项目文件夹…", ProjectsFolderSettings); }
         });
+        _knowledgeTab = Tab("\uE82D", "知识库", new KnowledgeView(_session));
+        _libraryTab = Tab("\uE838", "资料库", new LibraryView(_session));
         _emailsTab = Tab("\uE715", "电子邮件", new EmailsView(_session), 640, 580);
         _tasksTab = Tab("\uE73A", "任务", new TasksView(_session), 760, 560);
         _progressTab = Tab("\uE9D2", "进度", new ProgressView(_session), 640, 500);
         _timesheetTab = Tab("\uE823", "工时表", new TimesheetView(_session), 760, 640);
         _timelineTab = Tab("\uE81C", "时间线", _timeline, 640, 440);
         // Chosen here: left to itself the tab control picks it while the window is being laid out.
-        _tabs.SelectedItem = _mapTab;
+        _tabs.SelectedItem = _workTab;
         _tabBar.SelectedIndex = 0;
         _tabBar.Compact = Width < WideEnough;
 
@@ -771,11 +777,26 @@ public sealed class MainWindow : Window
         }
         if (_map.ProjectId is not { } current) return;
         if (keys == ModifierKeys.Control && e.Key is >= Key.D1 and <= Key.D9 && e.Key - Key.D1 < _screens.Count) OpenScreen(_screens[e.Key - Key.D1]);
-        else if (keys == ModifierKeys.Control && e.Key == Key.F) FocusSearch();
+        else if (keys == ModifierKeys.Control && e.Key is Key.F or Key.K) FocusSearch();
+        else if (keys == ModifierKeys.Shift && e.Key == Key.OemQuestion) ShortcutHelp();
+        else if (keys == ModifierKeys.None && Keyboard.FocusedElement is not TextBox && LetterTab(e.Key) is { } tab) OpenScreen(tab);
         else if (keys == ModifierKeys.None && e.Key == Key.F5) CheckNow(current);
         else return;
         e.Handled = true;
     }
+
+    private TabItem? LetterTab(Key key) => key switch
+    {
+        Key.A => _workTab, Key.G => _mapTab, Key.H => _overviewTab, Key.Q => _knowledgeTab,
+        Key.L => _libraryTab, Key.E => _emailsTab, Key.T => _tasksTab, Key.V => _progressTab,
+        _ => null
+    };
+
+    private void ShortcutHelp() => Ui.Info(
+        "快捷键\n" +
+        "Ctrl+K / Ctrl+F 全局搜索 · Ctrl+1~9 切换页面 · ? 本面板\n" +
+        "A 工作台 · G 地图 · H 概览 · Q 知识库 · L 资料库 · E 电子邮件 · T 任务 · V 进度\n" +
+        "地图上：方向键移动 · 空格展开/收起 · 回车打开 · F2 重命名 · Delete 删除 · Ctrl+A 全选 · Ctrl+C/X/V 复制剪切粘贴 · Ctrl+Shift+N 新建文件夹 · 双击空白贴便笺");
 
     // ---- search ----
 

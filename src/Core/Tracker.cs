@@ -25,6 +25,7 @@ public sealed class Tracker : IDisposable
     public SummaryService Summaries { get; }
     public TimeService Time { get; }
     public ChartService Charts { get; }
+    public WorkspaceService Workspace { get; }
 
     public Tracker(string databaseFile)
     {
@@ -47,6 +48,7 @@ public sealed class Tracker : IDisposable
         Tasks.Time = Time;
         Summaries = new SummaryService(Projects, Tasks, Milestones, Emails, Files);
         Charts = new ChartService(Projects, Tasks, Milestones, Time, Emails, Files, Timeline);
+        Workspace = new WorkspaceService(Db);
     }
 
     public static string DefaultDatabaseFile =>
