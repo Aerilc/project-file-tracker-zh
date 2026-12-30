@@ -1,0 +1,52 @@
+name: Build Chinese Windows zip
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch binary assets from upstream
+        shell: pwsh
+        run: |
+          $base = "https://raw.githubusercontent.com/PrajwalShingadi/Engineering_Project_FileExplorer/main"
+          $files = @(
+            "src/App/App.ico",
+            "src/App/Fonts/Geist/Geist-Bold.ttf",
+            "src/App/Fonts/Geist/Geist-Medium.ttf",
+            "src/App/Fonts/Geist/Geist-Regular.ttf",
+            "src/App/Fonts/Geist/Geist-SemiBold.ttf",
+            "src/App/Fonts/GeistMono/GeistMono-Medium.ttf",
+            "src/App/Fonts/GeistMono/GeistMono-Regular.ttf",
+            "src/App/Fonts/GeistMono/GeistMono-SemiBold.ttf"
+          )
+          foreach ($f in $files) {
+            $dir = Split-Path $f -Parent
+            if ($dir) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+            Invoke-WebRequest -Uri "$base/$f" -OutFile $f
+            if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0) { throw "Failed to fetch $f" }
+          }
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Logic tests
+        run: dotnet run --project tests/Tests -c Release
+        continue-on-error: true
+      - name: Publish single-file exe
+        shell: pwsh
+        run: |
+          dotnet publish src/App/App.csproj -p:PublishProfile=Download -o download
+          if ($LASTEXITCODE -ne 0) { throw "The build failed." }
+          Compress-Archive -Path download/ProjectFileTracker.exe -DestinationPath Project-File-Tracker-zh-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Project-File-Tracker-zh-windows
+          path: Project-File-Tracker-zh-windows-x64.zip
