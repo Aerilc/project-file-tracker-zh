@@ -6,7 +6,7 @@ on:
     branches: [main, master]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -50,3 +50,10 @@ jobs:
         with:
           name: Project-File-Tracker-zh-windows
           path: Project-File-Tracker-zh-windows-x64.zip
+      - name: Publish release asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create zh-latest Project-File-Tracker-zh-windows-x64.zip --title "Chinese build" --notes "Chinese build" --clobber 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release upload zh-latest Project-File-Tracker-zh-windows-x64.zip --clobber }
