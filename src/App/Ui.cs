@@ -119,7 +119,7 @@ public static class Ui
     /// The smooth corner of a button drawn by the SquircleButton template (Theme.xaml), such as 13 on a 38 px icon
     /// button or 11 on a 30 px one.
     /// </summary>
-    public static readonly DependencyProperty CornerProperty = DependencyProperty.RegisterAttached("角落", typeof(CornerRadius), typeof(Ui),
+    public static readonly DependencyProperty CornerProperty = DependencyProperty.RegisterAttached("Corner", typeof(CornerRadius), typeof(Ui),
         new FrameworkPropertyMetadata(new CornerRadius(13), FrameworkPropertyMetadataOptions.AffectsRender));
     public static CornerRadius GetCorner(DependencyObject element) => (CornerRadius)element.GetValue(CornerProperty);
     public static void SetCorner(DependencyObject element, CornerRadius value) => element.SetValue(CornerProperty, value);
