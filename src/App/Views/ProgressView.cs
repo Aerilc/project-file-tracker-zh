@@ -382,7 +382,7 @@ public sealed class ProgressView : DockPanel, IProjectView, IAllProjects, ISelec
     private static string Days(DateOnly d, DateOnly today)
     {
         var days = d.DayNumber - today.DayNumber;
-        return days switch { < -1 => $"迟了 {-days} 天", -1 => "逾期1天", 0 => "today", 1 => "tomorrow", _ => $"{days} 天后" };
+        return days switch { < -1 => $"迟了 {-days} 天", -1 => "逾期1天", 0 => "今天", 1 => "明天", _ => $"{days} 天后" };
     }
 
     /// <summary>"Reached 28 Nov 2026", "Target 20 Dec 2026 (in 6 days)" or "无目标日期".</summary>
@@ -478,7 +478,7 @@ public sealed class ProgressView : DockPanel, IProjectView, IAllProjects, ISelec
             Ui.Dock(line, box, Dock.Left);
             var status = TaskService.Words(task.Status);
             var late = task.IsOverdueOn(today);
-            var chip = Glance.Chip(late ? TaskService.When(task, today) : status, late ? "Late" : status, 10.5);
+            var chip = Glance.Chip(late ? TaskService.When(task, today) : status, late ? "已逾期" : status, 10.5);
             chip.Margin = new Thickness(8, 0, 0, 0);
             Ui.Dock(line, chip, Dock.Right);
             if (_minutes.GetValueOrDefault(taskId) is var spent and > 0)
@@ -828,7 +828,7 @@ public sealed class ProgressView : DockPanel, IProjectView, IAllProjects, ISelec
     private static StackPanel MarkLegend()
     {
         var legend = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        foreach (var (mark, word) in new[] { (MilestoneMark.Reached, "已达成"), (MilestoneMark.DueSoon, "即将到期"), (MilestoneMark.Late, "Late"), (MilestoneMark.Coming, "即将到来") })
+        foreach (var (mark, word) in new[] { (MilestoneMark.Reached, "已达成"), (MilestoneMark.DueSoon, "即将到期"), (MilestoneMark.Late, "已逾期"), (MilestoneMark.Coming, "即将到来") })
         {
             var marker = Marker(mark);
             marker.Width = marker.Height = 9;

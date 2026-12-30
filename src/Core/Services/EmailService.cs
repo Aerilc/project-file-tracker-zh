@@ -97,9 +97,9 @@ public sealed class EmailService(SqliteConnection db, TimelineService timeline, 
         db.Execute("UPDATE Section SET Colour=? WHERE Id=?", colour, sectionId);
     }
 
-    private static readonly string[] SentNames = { "sent", "已发送邮件", "已发送邮件", "已发送邮件", "已发送的电子邮件", "send", "outgoing", "outbox", "outbound" };
+    private static readonly string[] SentNames = { "sent", "sent items", "sent mail", "sent mails", "已发送", "已发送邮件", "发件箱", "send", "outgoing", "outbox", "outbound" };
     private static readonly string[] ReceivedNames =
-        { "received", "recived", "recieved", "receive", "inbox", "incoming", "inbound", "已收到邮件", "已接收邮件" };
+        { "received", "recived", "recieved", "receive", "inbox", "incoming", "inbound", "已收到", "已接收", "收件箱" };
 
     /// <summary>
     /// What a mail is likely to be, offered when its details are set for the first time, for the user to check:
@@ -141,7 +141,7 @@ public sealed class EmailService(SqliteConnection db, TimelineService timeline, 
             var subject = r.Text("Subject");
             return new Email(r.Long("Id"), projectId, r.Long("TrackedFileId"),
                 subject.Length > 0 ? subject : Path.GetFileNameWithoutExtension(r.Text("FileName")),
-                r.EnumOrNull<EmailDirection>("方向"), r.DateOrNull("MessageDate"), section?.Id, picked, section?.Name ?? "无分区",
+                r.EnumOrNull<EmailDirection>("Direction"), r.DateOrNull("MessageDate"), section?.Id, picked, section?.Name ?? "无分区",
                 r.LongOrNull("ReplyToId"), path, r.Enum<ItemStatus>("Status"), r.Utc("LinkedAt"), subject, r.Text("Sender"), r.Text("Recipients"));
         }, projectId).OrderBy(e => e.SortDate).ThenBy(e => e.Id).ToList();
     }

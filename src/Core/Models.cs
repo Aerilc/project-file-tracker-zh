@@ -59,7 +59,7 @@ public sealed record Section(long Id, long ProjectId, string Name, long FolderId
 public static class SectionColours
 {
     public static readonly string[] All =
-        { "蓝色", "绿色", "Red", "橙色", "紫色", "蓝绿色", "粉色", "琥珀色", "靛蓝色", "青柠色", "棕色", "灰色" };
+        { "蓝色", "绿色", "红色", "橙色", "紫色", "蓝绿色", "粉色", "琥珀色", "靛蓝色", "青柠色", "棕色", "灰色" };
 
     /// <summary>A section without a chosen colour gets one from its number, so that it keeps the same one.</summary>
     public static string For(long sectionId, string? chosen) =>

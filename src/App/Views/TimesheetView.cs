@@ -648,7 +648,7 @@ public sealed class TimesheetView : DockPanel, IProjectView, IAllProjects
         date.Margin = new Thickness(8, 0, 0, 0);
         Put(row, date, 0, 0);
         var span = e.StartUtc is { } s
-            ? $"{s.ToLocalTime().ToString("HH:mm", Words)} – {(e.EndUtc is { } end ? end.ToLocalTime().ToString("HH:mm", Words) : "now")}"
+            ? $"{s.ToLocalTime().ToString("HH:mm", Words)} – {(e.EndUtc is { } end ? end.ToLocalTime().ToString("HH:mm", Words) : "现在")}"
             : "";
         Put(row, PanelParts.Mono(span, 12, "Faint"), 0, 1);
 

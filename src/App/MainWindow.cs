@@ -95,7 +95,7 @@ public sealed class MainWindow : Window
         _map = new MapView(_session);
         _results = new SearchView(_session, Reveal) { Visibility = Visibility.Collapsed };
         _timeline = new TimelineView(_session);
-        _mapTab = Tab("\uE8B7", "Map", _map);
+        _mapTab = Tab("\uE8B7", "地图", _map);
         // The Overview scrolls by itself, and puts its buttons in the project bar.
         _overviewTab = Tab("\uE80F", "概览", new OverviewView(_session)
         {
@@ -1045,7 +1045,7 @@ public sealed class MainWindow : Window
     private void NewProject()
     {
         var dialog = new FormDialog("新建项目", 560);
-        var name = dialog.AddText("Name");
+        var name = dialog.AddText("名称");
         var projects = _tracker.ProjectsFolder;
         var path = dialog.AddFolderPath("此项目的本地文件夹", projects);
         dialog.AddHint(projects.Length > 0 ? $"文件夹不存在时将创建。除非另选位置，新项目将放入 {projects}。"
@@ -1060,7 +1060,7 @@ public sealed class MainWindow : Window
         };
         var template = dialog.AddFolderPath("项目模板文件夹（可选）", _tracker.LastTemplate);
         dialog.AddHint("其文件夹和起始文件将复制到新项目中。 " +
-                       "留空则仅创建 Inputs、Outputs、Q&A、Emails 和 Notes。");
+                       "留空则仅创建输入资料、输出、Q&A、电子邮件和备注。");
         (string Template, List<string> Skip)? chosen = null; // folder choice made for this project
         TextBlock? summary = null;
         dialog.AddButton("选择文件夹…", () =>
@@ -1101,7 +1101,7 @@ public sealed class MainWindow : Window
         var path = dialog.AddFolderPath("项目文件夹");
         dialog.AddHint("其文件夹和文件将按原样添加到地图中。不会在磁盘上创建、复制或更改任何内容。\n" +
                        "名为 \"... Correspondence\"、\"Emails\"、\"Email\"、\"Mails\" 或 \"Mail\" 的文件夹将成为邮件文件夹。");
-        var name = dialog.AddText("Name");
+        var name = dialog.AddText("名称");
         // The folder's own name is offered as the project name until the user types one.
         var offered = "";
         path.TextChanged += (_, _) =>
@@ -1116,7 +1116,7 @@ public sealed class MainWindow : Window
         var notes = dialog.AddText("通用备注（可选）", "", true);
         Project? added = null;
         if (!dialog.Run(() => added = _tracker.Projects.AddExisting(name.Text, path.Text, description.Text,
-                FormDialog.Value<string>(type), notes.Text), "未完成"))
+                FormDialog.Value<string>(type), notes.Text), "打开"))
             return;
         Switch(_mapTab);
         _map.Select(new MapKey(added!.Id, TargetType.Project, added.Id), true);

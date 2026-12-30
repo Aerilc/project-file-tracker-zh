@@ -37,7 +37,7 @@ public sealed class SummaryService(ProjectService projects, TaskService tasks, M
         {
             var state = MilestoneService.State(m, today);
             var name = m.Milestone.Name;
-            if (state == "Late")
+            if (state == "已逾期")
                 attention.Add(new AttentionItem(TargetType.Milestone, m.Milestone.Id, name,
                     $"里程碑已迟：目标为 {Time.Show(m.Milestone.TargetDate)}",
                     m.Milestone.TargetDate!.Value.DayNumber - today.DayNumber, projectId));

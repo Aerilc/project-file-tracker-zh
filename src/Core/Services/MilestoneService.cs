@@ -94,7 +94,7 @@ public sealed class MilestoneService(SqliteConnection db, TimelineService timeli
     public static string State(MilestoneProgress m, DateOnly today)
     {
         if (m.Milestone.ReachedDate is not null) return "已达成";
-        if (m.Milestone.TargetDate is { } d && d < today) return "Late";
+        if (m.Milestone.TargetDate is { } d && d < today) return "已逾期";
         if (m.TotalTasks > 0 && m.DoneTasks == m.TotalTasks) return "可标记为已达成";
         if (m.Milestone.TargetDate is { } soon && soon.DayNumber - today.DayNumber <= 14) return "即将到期";
         return m.DoneTasks > 0 ? "进行中" : "未开始";

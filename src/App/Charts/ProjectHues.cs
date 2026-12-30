@@ -17,7 +17,7 @@ public static class ProjectHues
     }
 
     /// <summary>The colour key for the project at this place in the project list.</summary>
-    public static string Key(int index) => "项目" + (index % 5 + 1);
+    public static string Key(int index) => "Project" + (index % 5 + 1);
 
     /// <summary>Two letters from the name: the first letters of the first two words, or the first two letters.</summary>
     public static string Code(string name)

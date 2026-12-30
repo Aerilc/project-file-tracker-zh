@@ -393,7 +393,7 @@ public sealed class ChartGallery : Window
         chart.ProjectClicked += id => Clicked($"项目 {id}");
         chart.MilestoneClicked += id => Clicked($"里程碑 {id}");
         var legend = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        foreach (var (key, word) in new[] { ("Ink", "已达成"), ("Soon", "即将到期"), ("Accent", "Late"), ("", "即将到来") })
+        foreach (var (key, word) in new[] { ("Ink", "已达成"), ("Soon", "即将到期"), ("Accent", "已逾期"), ("", "即将到来") })
         {
             legend.Children.Add(new SquircleBorder
             {

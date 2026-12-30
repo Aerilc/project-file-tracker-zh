@@ -56,8 +56,9 @@ public sealed record TemplatePlan(string Root, List<string> Folders, List<string
 
     /// <summary>Whether a folder name says it holds mails.</summary>
     public static bool IsMailName(string name) =>
-        name.EndsWith("往来函件", StringComparison.OrdinalIgnoreCase)
-        || new[] { "电子邮件", "电子邮件", "电子邮件", "电子邮件", "邮件", "邮件" }.Contains(name, StringComparer.OrdinalIgnoreCase);
+        name.EndsWith("Correspondence", StringComparison.OrdinalIgnoreCase)
+        || name.EndsWith("往来函件", StringComparison.OrdinalIgnoreCase)
+        || new[] { "Emails", "Email", "E-mails", "E-mail", "Mails", "Mail", "电子邮件", "邮件" }.Contains(name, StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>

@@ -48,12 +48,33 @@ public static class Ui
     /// <summary>Used by the screen check, so that an error fails the check instead of waiting on a message box.</summary>
     public static Action<Exception>? ErrorHook;
 
+    private static bool _errorShowing;
+
     public static void Error(Exception e)
     {
         // A plain ArgumentException is the app asking to check what was typed. Anything else is worth keeping.
         if (e.GetType() != typeof(ArgumentException)) ErrorLog.Write("向用户显示", e);
-        if (ErrorHook is { } hook) hook(e);
-        else MessageBox.Show(e.Message, AppName, MessageBoxButton.OK, MessageBoxImage.Warning);
+        if (ErrorHook is { } hook) { hook(e); return; }
+        // One box at a time: an error raised while a box is open (or while the window is being
+        // laid out) must not stack more boxes on top of it.
+        if (_errorShowing) return;
+        _errorShowing = true;
+        try { MessageBox.Show(e.Message, AppName, MessageBoxButton.OK, MessageBoxImage.Warning); }
+        catch (InvalidOperationException)
+        {
+            // The dispatcher was suspended (mid-layout), so a modal box cannot open yet;
+            // show it once the current pass has finished instead.
+            var message = e.Message;
+            Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (_errorShowing) return;
+                _errorShowing = true;
+                try { MessageBox.Show(message, AppName, MessageBoxButton.OK, MessageBoxImage.Warning); }
+                catch (InvalidOperationException) { }
+                finally { _errorShowing = false; }
+            }));
+        }
+        finally { _errorShowing = false; }
     }
     /// <summary>Used by the screen check in place of message boxes.</summary>
     public static Action<string>? InfoHook;
@@ -81,7 +102,7 @@ public static class Ui
 
     private static readonly Dictionary<string, Color> Sections = new()
     {
-        ["蓝色"] = Color.FromRgb(0x25, 0x63, 0xEB), ["绿色"] = Color.FromRgb(0x16, 0xA3, 0x4A), ["Red"] = Color.FromRgb(0xDC, 0x26, 0x26),
+        ["蓝色"] = Color.FromRgb(0x25, 0x63, 0xEB), ["绿色"] = Color.FromRgb(0x16, 0xA3, 0x4A), ["红色"] = Color.FromRgb(0xDC, 0x26, 0x26),
         ["橙色"] = Color.FromRgb(0xEA, 0x58, 0x0C), ["紫色"] = Color.FromRgb(0x93, 0x33, 0xEA), ["蓝绿色"] = Color.FromRgb(0x0D, 0x94, 0x88),
         ["粉色"] = Color.FromRgb(0xDB, 0x27, 0x77), ["琥珀色"] = Color.FromRgb(0xD9, 0x77, 0x06), ["靛蓝色"] = Color.FromRgb(0x4F, 0x46, 0xE5),
         ["青柠色"] = Color.FromRgb(0x65, 0xA3, 0x0D), ["棕色"] = Color.FromRgb(0x92, 0x40, 0x0E), ["灰色"] = Color.FromRgb(0x64, 0x74, 0x8B),
@@ -595,7 +616,7 @@ public sealed class Segmented : SquircleBorder
         HorizontalAlignment = HorizontalAlignment.Left;
         VerticalAlignment = VerticalAlignment.Center;
         var row = new StackPanel { Orientation = Orientation.Horizontal };
-        var group = "分段" + GetHashCode();
+        var group = "segmented" + GetHashCode();
         foreach (var option in options)
         {
             var index = _parts.Count;

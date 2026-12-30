@@ -378,11 +378,11 @@ internal static class Parts
     public static SquircleBorder AttentionChip(AttentionItem item)
     {
         var why = item.Why;
-        var state = why.Contains("late") ? "late"
-            : why.StartsWith("今天到期") || why.StartsWith("明天到期") || why.StartsWith("In ") || why.StartsWith("详情") ? "soon"
-            : why.StartsWith("其全部任务") ? "ok" : "plain";
-        var text = why.StartsWith("里程碑已逾期：目标日期为 ") ? "逾期，目标 " + why["里程碑已逾期：目标日期为 ".Length..]
-            : why.StartsWith("其全部任务") ? "可标记为已达成" : why;
+        var state = why.Contains("迟") || why.Contains("逾期") ? "late"
+            : why.StartsWith("今天到期") || why.StartsWith("明天到期") || why.Contains("天后") || why.StartsWith("详情") ? "soon"
+            : why.StartsWith("它的所有任务") ? "ok" : "plain";
+        var text = why.StartsWith("里程碑已迟：目标为 ") ? "逾期，目标 " + why["里程碑已迟：目标为 ".Length..]
+            : why.StartsWith("它的所有任务") ? "可标记为已达成" : why;
         var chip = Ui.StatusChip(text, state);
         chip.ToolTip = why;
         chip.Margin = new Thickness(10, 0, 0, 0);

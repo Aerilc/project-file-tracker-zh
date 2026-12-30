@@ -249,7 +249,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
             var first = true;
             foreach (var project in projects)
             {
-                var scope = project.Key is { } id ? "项目 " + id : "General";
+                var scope = project.Key is { } id ? "project " + id : "General";
                 if (_reveal && _selected is { } s && project.Any(x => x.Id == s)) _toggled.Remove(scope);
                 var closed = _toggled.Contains(scope);
                 _list.Children.Add(ProjectHeading(project.Key, scope, closed, first, today));
@@ -350,7 +350,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
 
     private UIElement GroupHeading(string key, string group, int count, bool closed, bool inProject)
     {
-        var (ink, _) = Glance.Colours(group == "已逾期" ? "Late" : group);
+        var (ink, _) = Glance.Colours(group);
         var calm = group is DoneGroup or CancelledGroup or "稍后" or "无截止日期" or "无分组" or "无里程碑" or "未开始" or "已暂停";
         var text = new TextBlock
         {
@@ -392,7 +392,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        foreach (var size in new[] { "Due", "状态", "计时器", "星标" })
+        foreach (var size in new[] { "Due", "Status", "Timer", "Star" })
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = size });
 
         var box = new CheckBox
@@ -430,7 +430,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
         if (task.DueDate is not null)
         {
             var group = TaskService.GroupOf(task, today);
-            var due = Glance.Chip(TaskService.When(task, today), !open ? "已关闭" : group == "已逾期" ? "Late" : group);
+            var due = Glance.Chip(TaskService.When(task, today), !open ? "已关闭" : group);
             due.Margin = new Thickness(8, 0, 0, 0);
             Grid.SetColumn(due, 2);
             grid.Children.Add(due);
@@ -754,7 +754,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
                 remove.Foreground = Ui.Colour("Faint");
                 Ui.Dock(line, remove, System.Windows.Controls.Dock.Right);
             }
-            var how = e.StartUtc is { } s ? $"{s.ToLocalTime():HH:mm} 至 {(e.EndUtc is { } end ? end.ToLocalTime().ToString("HH:mm") : "now")}" : "手动输入";
+            var how = e.StartUtc is { } s ? $"{s.ToLocalTime():HH:mm} 至 {(e.EndUtc is { } end ? end.ToLocalTime().ToString("HH:mm") : "现在")}" : "手动输入";
             var text = $"{Time.Show(e.WorkDate)}    {(e.Running ? "running" : TimeService.Hours(e.Minutes ?? 0))}    {how}" + (e.Note.Length > 0 ? "    " + e.Note : "");
             line.Children.Add(new TextBlock
             {

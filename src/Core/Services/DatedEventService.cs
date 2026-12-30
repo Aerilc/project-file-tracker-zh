@@ -8,7 +8,7 @@ public sealed class DatedEventService(SqliteConnection db, TimelineService timel
     public List<DatedEvent> List(long projectId) =>
         db.Query("""
             SELECT d.*, EXISTS(SELECT 1 FROM DatedEvent c WHERE c.CorrectsId=d.Id) AS Corrected FROM DatedEvent d WHERE d.ProjectId=?
-            """, r => new DatedEvent(r.Long("Id"), r.Long("ProjectId"), r.Text("类型"), r.DateOrNull("EnteredDate")!.Value,
+            """, r => new DatedEvent(r.Long("Id"), r.Long("ProjectId"), r.Text("Kind"), r.DateOrNull("EnteredDate")!.Value,
                 r.Utc("RecordedAtUtc"), r.LongOrNull("TrackedFileId"), r.LongOrNull("CorrectsId"), r.Long("Corrected") != 0), projectId)
           .OrderByDescending(d => d.EnteredDate).ThenByDescending(d => d.Id).ToList();
 

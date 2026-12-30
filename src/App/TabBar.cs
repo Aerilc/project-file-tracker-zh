@@ -37,7 +37,7 @@ public sealed class TabBar : FrameworkElement
     {
         _children = new VisualCollection(this) { _knob };
         _knob.Background = Ui.Colour("Knob");
-        _group = "标签页" + GetHashCode();
+        _group = "tabs" + GetHashCode();
         Height = Tall + 2 * Pad;
         Focusable = false;
         KeyboardNavigation.SetDirectionalNavigation(this, KeyboardNavigationMode.None);

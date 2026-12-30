@@ -40,7 +40,7 @@ public sealed partial class OverviewView
         part.Children.Add(TileRow(_allTiles));
         part.Children.Add(_projectCards);
 
-        var legend = Parts.Legend((Parts.Swatch("Ink"), "已达成"), (Parts.Swatch("Soon"), "即将到期"), (Parts.Swatch("Accent"), "Late"),
+        var legend = Parts.Legend((Parts.Swatch("Ink"), "已达成"), (Parts.Swatch("Soon"), "即将到期"), (Parts.Swatch("Accent"), "已逾期"),
             (Parts.Swatch("Faint", outline: true), "即将到来"));
         var schedule = Parts.Card("计划", legend, Parts.Note("从每个项目添加之日到其最后一个里程碑"), _scheduleBody,
             new Thickness(22, 14, 22, 16));

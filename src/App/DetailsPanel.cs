@@ -115,7 +115,7 @@ public sealed class DetailsPanel : DockPanel
         _name.Text = item.Name;
         _subtitle.Text = item.Subtitle;
         _problemText.Text = item.Problem;
-        var waiting = item.Problem.StartsWith("等待中", StringComparison.Ordinal);
+        var waiting = item.Problem.StartsWith("等待", StringComparison.Ordinal);
         _problem.Background = Ui.Colour(waiting ? "WarnSoft" : "LateSoft");
         _problemText.Foreground = Ui.Colour(waiting ? "WarnInk" : "LateInk");
         _problemDot.Fill = Ui.Colour(waiting ? "Soon" : "Accent");
