@@ -87,7 +87,7 @@ public sealed partial class MapView
         _canvas.DropTarget = target is null ? -1 : i;
         _canvas.Cursor = target is null ? Cursors.No : Cursors.Hand;
         var what = items.Count == 1 ? items[0].Entry.Name : $"{items.Count} 项";
-        var line = target is not null ? $"{(copy ? "Copy" : "Move"} {what} 至 {target.Entry.Name}" : why;
+        var line = target is not null ? $"{(copy ? "复制" : "移动")} {what} 至 {target.Entry.Name}" : why;
         Hint(line + (target is null ? "" : "   ·   Ctrl 复制，Esc 取消"), true);
         return line;
     }
@@ -134,7 +134,7 @@ public sealed partial class MapView
             if (result is null) return;
             if (result.Pasted.Count > 0) SelectPath(project, result.Pasted[0]);
             var done = result.Pasted.Count == 1 ? Path.GetFileName(result.Pasted[0]) : $"{result.Pasted.Count} 项";
-            if (result.Pasted.Count > 0) Said?.Invoke($"{(copy ? "Copied" : "Moved"} {done} 至 {target.Entry.Name}。");
+            if (result.Pasted.Count > 0) Said?.Invoke($"{(copy ? "已复制" : "已移动")} {done} 至 {target.Entry.Name}。");
             if (result.Problems.Count > 0)
                 Ui.Info((copy ? "并非所有内容都已复制：\n\n" : "并非所有内容都已移动：\n\n") + string.Join("\n", result.Problems.Take(8)));
         });

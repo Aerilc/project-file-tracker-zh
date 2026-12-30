@@ -141,7 +141,7 @@ public sealed class MilestoneShares : ChartElement
         if (milestones.Count == 0) return "无里程碑";
         var earned = milestones.Sum(p => p.Earned);
         var free = _parts.Where(p => p.Id is null).Sum(p => p.Share);
-        return $"{Glance.Count(milestones.Count, "milestone", "milestones"}，已获得 {earned:0.#}%" +
+        return $"{Glance.Count(milestones.Count, "个里程碑", "个里程碑")}，已获得 {earned:0.#}%" +
                (free > 0 ? $"，{free:0}% 未分配给里程碑" : "");
     }
 }
