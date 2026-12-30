@@ -285,7 +285,7 @@ public sealed class TimelineView : DockPanel, IProjectView, IAllProjects
         grid.Children.Add(words);
 
         var id = e.Id;
-        var row = PanelParts.Hover(grid, () => Choose(id), null, 14, id == _selected ? "已选" : "");
+        var row = PanelParts.Hover(grid, () => Choose(id), null, 14, id == _selected ? "Chosen" : "");
         row.Padding = new Thickness(10, 0, 10, 0);
         _rows[id] = row;
         return row;
@@ -304,7 +304,7 @@ public sealed class TimelineView : DockPanel, IProjectView, IAllProjects
         ShowDetail(_entries.FirstOrDefault(e => e.Id == id));
     }
 
-    private static void Light(HoverSquircle row, bool chosen) => row.Rest = chosen ? "已选" : "";
+    private static void Light(HoverSquircle row, bool chosen) => row.Rest = chosen ? "Chosen" : "";
 
     /// <summary>Up and down move the choice along the line.</summary>
     private void Step(int by)

@@ -26,7 +26,7 @@ public sealed class SearchService(SqliteConnection db, ProjectService projects, 
         foreach (var project in projects.List().Where(p => projectId is null || p.Id == projectId))
         {
             var byTarget = db.Query("SELECT TargetType,TargetId,Body FROM Note WHERE ProjectId=? ORDER BY Id DESC",
-                    r => (Type: r.Enum<TargetType>("TargetType"), Id: r.Long("TargetId"), Body: r.Text("正文")), project.Id)
+                    r => (Type: r.Enum<TargetType>("TargetType"), Id: r.Long("TargetId"), Body: r.Text("Body")), project.Id)
                 .ToLookup(n => (n.Type, n.Id), n => n.Body);
 
             // Every word must be found, in the name or spread over the name, the other text and the notes.

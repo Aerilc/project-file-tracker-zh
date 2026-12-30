@@ -9,19 +9,19 @@ public static class Database
         db.Script(Schema);
         // Added in 2.2: the subject, sender and recipients of a mail. Older databases get the columns here.
         var columns = db.Query("PRAGMA table_info(Email)", r => r.Text("name"));
-        foreach (var column in new[] { "主题", "发件人", "收件人" })
+        foreach (var column in new[] { "Subject", "Sender", "Recipients" })
             if (!columns.Contains(column)) db.Script($"ALTER TABLE Email ADD COLUMN {column} TEXT;");
         // Added in 2.3: the mail folder the user chose by hand.
         if (!db.Query("PRAGMA table_info(Project)", r => r.Text("name")).Contains("MailFolderId"))
             db.Script("ALTER TABLE Project ADD COLUMN MailFolderId INTEGER REFERENCES Folder(Id);");
         // Added in 2.7: the colour of a mail section.
-        if (!db.Query("PRAGMA table_info(Section)", r => r.Text("name")).Contains("颜色"))
+        if (!db.Query("PRAGMA table_info(Section)", r => r.Text("name")).Contains("Colour"))
             db.Script("ALTER TABLE Section ADD COLUMN Colour TEXT;");
         // Added in 3.0: tasks that belong to no project (general tasks), with a group, a star and when they were started
         // and finished; their timeline entries have no project either. SQLite cannot drop NOT NULL, so the two tables are
         // copied into new ones. Every row is kept with its id. A copy of the database as it was is saved next to it first.
-        if (NotNull(db, "任务", "ProjectId") || NotNull(db, "事件", "ProjectId")) KeepCopy(db, file, "before-3.0");
-        if (NotNull(db, "任务", "ProjectId"))
+        if (NotNull(db, "Task", "ProjectId") || NotNull(db, "Event", "ProjectId")) KeepCopy(db, file, "before-3.0");
+        if (NotNull(db, "Task", "ProjectId"))
             db.Script("""
                 PRAGMA foreign_keys = OFF;
                 BEGIN;
@@ -36,7 +36,7 @@ public static class Database
                 COMMIT;
                 PRAGMA foreign_keys = ON;
                 """);
-        if (NotNull(db, "事件", "ProjectId"))
+        if (NotNull(db, "Event", "ProjectId"))
         {
             db.Script("""
                 PRAGMA foreign_keys = OFF;

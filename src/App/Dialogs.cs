@@ -53,13 +53,13 @@ public static class DialogFrame
 
         var card = new SquircleBorder
         {
-            Background = Ui.Colour("已提出"), BorderBrush = Ui.Colour("Line"), BorderThickness = 1, CornerRadius = new CornerRadius(Radius),
+            Background = Ui.Colour("Raised"), BorderBrush = Ui.Colour("Line"), BorderThickness = 1, CornerRadius = new CornerRadius(Radius),
             Padding = new Thickness(Radius), Child = layout
         };
         var stack = new Grid { Margin = new Thickness(Room, Room - 6, Room, Room + 6) };
         // The shadow sits on a layer of its own behind the card, so that the text keeps its sharp edges.
         if (Shadow() is { } shadow)
-            stack.Children.Add(new SquircleBorder { Background = Ui.Colour("已提出"), CornerRadius = new CornerRadius(Radius), Effect = shadow });
+            stack.Children.Add(new SquircleBorder { Background = Ui.Colour("Raised"), CornerRadius = new CornerRadius(Radius), Effect = shadow });
         stack.Children.Add(card);
         if (resizable) stack.Children.Add(Grip(window));
         window.Content = stack;

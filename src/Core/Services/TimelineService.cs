@@ -26,9 +26,9 @@ public sealed class TimelineService(SqliteConnection db)
         DateOnly? from = null, DateOnly? to = null, string? search = null, bool everything = false)
     {
         TimelineEntry Map(SqliteConnection.DbRow r) => new(
-            r.Long("Id"), r.LongOrNull("ProjectId"), r.Enum<TargetType>("TargetType"), r.Long("TargetId"), r.Enum<EventKind>("类型"),
+            r.Long("Id"), r.LongOrNull("ProjectId"), r.Enum<TargetType>("TargetType"), r.Long("TargetId"), r.Enum<EventKind>("Kind"),
             r.Enum<TimeLabel>("TimeLabel"), r.UtcOrNull("EventTimeUtc"), r.DateOrNull("EnteredDate"), r.Utc("RecordedAtUtc"),
-            r.Text("ItemName"), r.Text("摘要"), r.Text("详情"));
+            r.Text("ItemName"), r.Text("Summary"), r.Text("Details"));
         var all = everything
             ? db.Query("SELECT e.* FROM Event e LEFT JOIN Project p ON p.Id=e.ProjectId WHERE p.Id IS NULL OR p.RemovedAt IS NULL", Map)
             : projectId is { } id ? db.Query("SELECT * FROM Event WHERE ProjectId=?", Map, id)

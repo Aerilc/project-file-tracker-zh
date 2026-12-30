@@ -68,7 +68,7 @@ public static class ChartText
     public static string MarkKey(MilestoneMark state) => state switch
     {
         MilestoneMark.Reached => "Ink",
-        MilestoneMark.DueSoon => "即将",
+        MilestoneMark.DueSoon => "Soon",
         MilestoneMark.Late => "Accent",
         _ => "DotMid"
     };

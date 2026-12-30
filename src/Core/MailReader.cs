@@ -52,7 +52,7 @@ public static class MailReader
         if (end < 0) end = text.IndexOf("\n\n", StringComparison.Ordinal);
         var headers = Headers(end < 0 ? text : text[..end]);
         string Get(string name) => headers.TryGetValue(name, out var v) ? Decode(v) : "";
-        return new MailInfo(Get("主题"), Get("从"), Get("To"), ParseDate(Get("日期")));
+        return new MailInfo(Get("Subject"), Get("From"), Get("To"), ParseDate(Get("Date")));
     }
 
     /// <summary>The headers of a mail, with folded lines joined. The first of a repeated header wins.</summary>
@@ -162,7 +162,7 @@ public static class MailReader
             date = Time(SubmitTime) ?? Time(DeliveryTime);
         }
         // A received mail also keeps its internet headers, which have the sender's own time.
-        if (date is null && Text(InternetHeaders) is { Length: > 0 } internet && Headers(internet).TryGetValue("日期", out var d)) date = ParseDate(d);
+        if (date is null && Text(InternetHeaders) is { Length: > 0 } internet && Headers(internet).TryGetValue("Date", out var d)) date = ParseDate(d);
 
         return new MailInfo(Text(Subject), from, Text(DisplayTo), date);
     }

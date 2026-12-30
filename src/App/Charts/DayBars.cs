@@ -83,7 +83,7 @@ public sealed class DayBars : ChartElement
         }
         // Hours are not good or bad news, so the bars carry no state colour: this week in ink, earlier weeks quieter.
         var thisWeek = _today.AddDays(-(((int)_today.DayOfWeek + 6) % 7));
-        var now = Paint("仪表");
+        var now = Paint("Meter");
         var before = Paint("Faint");
         foreach (var (day, bar, zero) in _bars)
         {

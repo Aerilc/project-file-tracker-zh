@@ -309,7 +309,7 @@ public sealed class MainWindow : Window
         mark.Children.Add(new SquircleBorder { Background = Ui.Colour("Ink"), CornerRadius = new CornerRadius(11) });
         mark.Children.Add(new TextBlock
         {
-            Text = "\uE8B7", FontFamily = Ui.Font("IconFont"), FontSize = 15, Foreground = Ui.Colour("画布"),
+            Text = "\uE8B7", FontFamily = Ui.Font("IconFont"), FontSize = 15, Foreground = Ui.Colour("Canvas"),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
         });
         mark.Children.Add(new Dot
@@ -360,7 +360,7 @@ public sealed class MainWindow : Window
     /// </summary>
     private UIElement SearchBox()
     {
-        _query.Style = Ui.Look("素色");
+        _query.Style = Ui.Look("Bare");
         _query.VerticalAlignment = VerticalAlignment.Center;
         _query.Margin = new Thickness(0, 0, 10, 0);
         System.Windows.Automation.AutomationProperties.SetName(_query, "搜索");

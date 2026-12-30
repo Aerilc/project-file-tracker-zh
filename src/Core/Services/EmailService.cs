@@ -68,7 +68,7 @@ public sealed class EmailService(SqliteConnection db, TimelineService timeline, 
     public List<Section> Sections(long projectId) =>
         db.Query("SELECT * FROM Section WHERE ProjectId=? ORDER BY Name COLLATE NOCASE",
             r => new Section(r.Long("Id"), r.Long("ProjectId"), r.Text("Name"), r.Long("FolderId"),
-                SectionColours.For(r.Long("Id"), r.TextOrNull("颜色"))), projectId);
+                SectionColours.For(r.Long("Id"), r.TextOrNull("Colour"))), projectId);
 
     /// <summary>Adds a section and its folder inside the mail folder. Without a colour, it gets one not yet used in the project.</summary>
     public Section AddSection(long projectId, string name, string? colour = null)
@@ -138,11 +138,11 @@ public sealed class EmailService(SqliteConnection db, TimelineService timeline, 
                 : sections.Where(s => PathUtil.IsUnder(path, folders[s.FolderId].CurrentPath))
                           .OrderByDescending(s => folders[s.FolderId].CurrentPath.Length).FirstOrDefault();
             // The subject is the title once it is known; until then, the file name.
-            var subject = r.Text("主题");
+            var subject = r.Text("Subject");
             return new Email(r.Long("Id"), projectId, r.Long("TrackedFileId"),
                 subject.Length > 0 ? subject : Path.GetFileNameWithoutExtension(r.Text("FileName")),
                 r.EnumOrNull<EmailDirection>("方向"), r.DateOrNull("MessageDate"), section?.Id, picked, section?.Name ?? "无分区",
-                r.LongOrNull("ReplyToId"), path, r.Enum<ItemStatus>("状态"), r.Utc("LinkedAt"), subject, r.Text("发件人"), r.Text("收件人"));
+                r.LongOrNull("ReplyToId"), path, r.Enum<ItemStatus>("Status"), r.Utc("LinkedAt"), subject, r.Text("Sender"), r.Text("Recipients"));
         }, projectId).OrderBy(e => e.SortDate).ThenBy(e => e.Id).ToList();
     }
 
@@ -201,7 +201,7 @@ public sealed class EmailService(SqliteConnection db, TimelineService timeline, 
     /// is offered as Sent, for the user to confirm.
     /// </summary>
     public HashSet<string> OwnAddresses() =>
-        db.Query("SELECT Sender FROM Email WHERE Direction=? AND Sender IS NOT NULL", r => Address(r.Text("发件人")), EmailDirection.Sent)
+        db.Query("SELECT Sender FROM Email WHERE Direction=? AND Sender IS NOT NULL", r => Address(r.Text("Sender")), EmailDirection.Sent)
             .Where(a => a.Length > 0).ToHashSet();
 
     /// <summary>Mail conversations: first mails in date order, each with its replies under it.</summary>

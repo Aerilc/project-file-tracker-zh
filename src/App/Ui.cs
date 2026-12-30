@@ -106,7 +106,7 @@ public static class Ui
     /// <summary>Gives a window the app's background and font.</summary>
     public static void Dress(Window window)
     {
-        window.Background = Colour("画布");
+        window.Background = Colour("Canvas");
         window.Foreground = Colour("Ink");
         window.FontFamily = Font("UiFont");
         window.FontSize = 13;
@@ -174,7 +174,7 @@ public static class Ui
         var (dot, ink, ring) = state switch
         {
             "late" => ("Accent", "LateInk", "LateRing"),
-            "soon" => ("即将", "WarnInk", "SoonRing"),
+            "soon" => ("Soon", "WarnInk", "SoonRing"),
             "ok" => ("Ok", "Ok", "OkRing"),
             "now" => ("Now", "Muted", "Line"),
             _ => ("Faint", "Muted", "Line")
@@ -214,7 +214,7 @@ public static class Ui
     {
         var line = text.Replace("\r", "").Replace("\n", "  ");
         var row = new DockPanel { LastChildFill = true };
-        Dock(row, new Dot { Fill = Colour("即将"), Size = 7, Glow = true, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center },
+        Dock(row, new Dot { Fill = Colour("Soon"), Size = 7, Glow = true, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center },
             System.Windows.Controls.Dock.Left);
         if (action is not null && click is not null)
         {
@@ -226,7 +226,7 @@ public static class Ui
             });
             var go = new Button
             {
-                Content = words, Style = Look("小"), MinHeight = 24, Height = 24, Padding = new Thickness(11, 0, 10, 0), FontWeight = FontWeights.SemiBold,
+                Content = words, Style = Look("Small"), MinHeight = 24, Height = 24, Padding = new Thickness(11, 0, 10, 0), FontWeight = FontWeights.SemiBold,
                 Background = Colour("Surface"), BorderBrush = Colour("LineSoft"), Foreground = Colour("Ink"), Margin = new Thickness(12, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -251,7 +251,7 @@ public static class Ui
     /// <summary>A capsule button with words and an optional symbol before them. Primary is the ink one; small is 30 px tall.</summary>
     public static Button CapsuleButton(string text, Action click, string? glyph = null, bool primary = false, bool small = false)
     {
-        var b = new Button { Style = Look(primary ? small ? "PrimarySmall" : "Primary" : small ? "小" : "次要") };
+        var b = new Button { Style = Look(primary ? small ? "PrimarySmall" : "Primary" : small ? "Small" : "Secondary") };
         if (glyph is null) b.Content = text;
         else
         {
@@ -334,7 +334,7 @@ public static class Ui
     /// <summary>Text the user can select and copy.</summary>
     public static TextBox ReadOnly() => new()
     {
-        Style = Look("纯色"), Margin = new Thickness(0, 0, 0, 8), MaxHeight = 220, VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+        Style = Look("Plain"), Margin = new Thickness(0, 0, 0, 8), MaxHeight = 220, VerticalScrollBarVisibility = ScrollBarVisibility.Auto
     };
 
     /// <summary>A text box that shows a faint hint while it is empty.</summary>
@@ -451,7 +451,7 @@ public static class Ui
         return null;
     }
 
-    public static ContextMenu Menu() => new() { Style = Look("菜单"), FontFamily = Font("UiFont"), FontSize = 13 };
+    public static ContextMenu Menu() => new() { Style = Look("Menu"), FontFamily = Font("UiFont"), FontSize = 13 };
 
     public static void Entry(ContextMenu menu, string text, Action click, string keys = "", bool enabled = true)
     {
@@ -533,7 +533,7 @@ public class LiftedBorder : SquircleBorder
     {
         if (Lift > 0 && ActualWidth > 0 && ActualHeight > 0 && Background is not null)
         {
-            var shadow = Ui.Colour("阴影");
+            var shadow = Ui.Colour("Shadow");
             foreach (var (down, grow, opacity) in Lift >= 2 ? High : Low)
             {
                 var rect = new Rect(-grow, down - grow, ActualWidth + 2 * grow, ActualHeight + 2 * grow);
@@ -599,7 +599,7 @@ public sealed class Segmented : SquircleBorder
         foreach (var option in options)
         {
             var index = _parts.Count;
-            var part = new RadioButton { Content = option, Style = Ui.Look("标段"), GroupName = group, IsChecked = index == 0 };
+            var part = new RadioButton { Content = option, Style = Ui.Look("Segment"), GroupName = group, IsChecked = index == 0 };
             part.Checked += (_, _) =>
             {
                 if (_setting) return;

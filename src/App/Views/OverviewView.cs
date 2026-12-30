@@ -779,7 +779,7 @@ public sealed partial class OverviewView : DockPanel, IProjectView, IAllProjects
             var holder = Parts.Row(row, first, () => { _selectedDate = selected ? null : id; ShowDates(project); }, new Thickness(22, 12, 22, 12),
                 selected ? "单击关闭其备注" : "点击查看其备注");
             holder.Tag = id;
-            if (selected) holder.Background = Ui.Colour("已选");
+            if (selected) holder.Background = Ui.Colour("Chosen");
             if (d.IsCorrected) holder.Opacity = 0.6;
             _dates.Children.Add(holder);
             first = false;

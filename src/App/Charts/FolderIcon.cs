@@ -42,7 +42,7 @@ public sealed class FolderIcon : ChartElement
         dc.DrawGeometry(Paint("FolderBack"), null, Back);
         if (_hasFiles)
         {
-            dc.DrawGeometry(Paint("纸张"), null, Sheet);
+            dc.DrawGeometry(Paint("Paper"), null, Sheet);
             var line = Stroke("PaperLine", 1.6, round: true);
             dc.DrawLine(line, new Point(18, 13), new Point(44, 13));
             dc.DrawLine(line, new Point(18, 17.5), new Point(52, 17.5));
@@ -50,7 +50,7 @@ public sealed class FolderIcon : ChartElement
         dc.DrawGeometry(Gradient(true, ("FolderTop", 0.96, 0), ("FolderBottom", 0.98, 1)), null, Front);
         // The highlight follows the top edge, cut to the plate so that its ends round off with the corners.
         dc.PushClip(Front);
-        dc.DrawLine(Stroke("纸张", 1, Themes.Dark ? 0.12 : 0.9), new Point(2, 20.5), new Point(76, 20.5));
+        dc.DrawLine(Stroke("Paper", 1, Themes.Dark ? 0.12 : 0.9), new Point(2, 20.5), new Point(76, 20.5));
         dc.Pop();
 
         if (!_hasFiles) dc.Pop();

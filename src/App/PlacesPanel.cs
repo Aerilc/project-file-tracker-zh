@@ -244,7 +244,7 @@ public sealed class PlacesPanel : DockPanel
             .OrderByDescending(b => ((string)b.Tag).Length).FirstOrDefault();
         foreach (var b in _places.Children.OfType<Button>())
         {
-            b.Background = b == best ? Ui.Colour("已选") : Brushes.Transparent;
+            b.Background = b == best ? Ui.Colour("Chosen") : Brushes.Transparent;
             b.FontWeight = b == best ? FontWeights.SemiBold : FontWeights.Normal;
             b.Foreground = b == best ? Ui.Colour("Ink") : Ui.Colour("Muted");
         }

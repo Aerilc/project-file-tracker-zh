@@ -291,7 +291,7 @@ public sealed class MapCanvas : FrameworkElement
         var to = (int)Math.Ceiling((_inSight.Bottom - TopSpace) / RowHeight) + 1;
         var (first, end) = _layout.InRows(from, to);
 
-        var pen = Stroke("线缆", LinkWidth, round: true);
+        var pen = Stroke("Wire", LinkWidth, round: true);
         foreach (var i in _layout.Above(first)) Lines(dc, pen, i);
         for (var i = first; i < end; i++) Lines(dc, pen, i);
         Way(dc);
@@ -406,7 +406,7 @@ public sealed class MapCanvas : FrameworkElement
         foreach (var (down, grow, opacity) in layers)
         {
             var rect = new Rect(r.X - grow, r.Y + down - grow, r.Width + 2 * grow, r.Height + 2 * grow);
-            dc.DrawRoundedRectangle(Paint("阴影", opacity), null, rect, rect.Height / 2, rect.Height / 2);
+            dc.DrawRoundedRectangle(Paint("Shadow", opacity), null, rect, rect.Height / 2, rect.Height / 2);
         }
     }
 
@@ -423,16 +423,16 @@ public sealed class MapCanvas : FrameworkElement
         if (i == _selected)
         {
             Shadow(dc, r, Lifted);
-            Capsule(dc, Paint("已提出"), Stroke(e.Missing ? "Accent" : "Ink", 1.25), r);
+            Capsule(dc, Paint("Raised"), Stroke(e.Missing ? "Accent" : "Ink", 1.25), r);
         }
         else if (i == _dropTarget) Capsule(dc, Paint("AccentSoft"), Stroke("Accent", 1.5), r);
-        else if (_marked.Contains(i)) Capsule(dc, Paint("已选"), Stroke("Muted", 1), r);
-        else if (i == _hovered) Capsule(dc, Paint("Hover"), Stroke("线缆", 1), r);
+        else if (_marked.Contains(i)) Capsule(dc, Paint("Chosen"), Stroke("Muted", 1), r);
+        else if (i == _hovered) Capsule(dc, Paint("Hover"), Stroke("Wire", 1), r);
         else if (faded) Capsule(dc, Paint("Surface"), Stroke("Faint", 1, dashed: true), r);
         else if (branch.IsProject)
         {
             Shadow(dc, r, Resting);
-            Capsule(dc, Paint("已提出"), Stroke("Line", 1), r);
+            Capsule(dc, Paint("Raised"), Stroke("Line", 1), r);
         }
         else Capsule(dc, Paint("Surface"), Stroke("Line", 1), r);
         if (i == _selected && _showFocus && IsKeyboardFocused)
@@ -496,7 +496,7 @@ public sealed class MapCanvas : FrameworkElement
             var width = PartWidth(text, kind);
             Capsule(dc, Paint("Surface"), Stroke(late ? "LateRing" : "SoonRing", 1), new Rect(x, y - 10, width, 20));
             dc.PushTransform(new TranslateTransform(x + 8, y - 3));
-            dc.DrawGeometry(Paint(late ? "Accent" : "即将"), null, ChipDot);
+            dc.DrawGeometry(Paint(late ? "Accent" : "Soon"), null, ChipDot);
             dc.Pop();
             var word = Text(text, ChipText, late ? "LateInk" : "WarnInk");
             dc.DrawText(word, new Point(x + 19, y - word.Height / 2));

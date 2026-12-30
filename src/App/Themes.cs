@@ -60,7 +60,7 @@ public static class Themes
         // Brushes of the app's own, never frozen, so that their colour can change while they are on screen.
         foreach (var name in Keys) resources[name] = Live(name, Value(name, false));
         // Parts that WPF draws itself, such as the corner between two scroll bars, take these.
-        resources[SystemColors.ControlBrushKey] = resources["画布"];
+        resources[SystemColors.ControlBrushKey] = resources["Canvas"];
         resources[SystemColors.WindowBrushKey] = resources["Surface"];
         resources[SystemColors.WindowTextBrushKey] = resources["Ink"];
         resources[SystemColors.ControlTextBrushKey] = resources["Ink"];
@@ -167,9 +167,9 @@ public static class Themes
                 DwmSetWindowAttribute(handle, DarkTitleOld, ref dark, sizeof(int));
             var round = Round;
             DwmSetWindowAttribute(handle, Corners, ref round, sizeof(int));
-            var caption = Rgb(Value("画布", Dark));
+            var caption = Rgb(Value("Canvas", Dark));
             var text = Rgb(Value("Ink", Dark));
-            var border = Rgb(Value("画布", Dark));
+            var border = Rgb(Value("Canvas", Dark));
             DwmSetWindowAttribute(handle, CaptionColour, ref caption, sizeof(int));
             DwmSetWindowAttribute(handle, CaptionText, ref text, sizeof(int));
             DwmSetWindowAttribute(handle, BorderColour, ref border, sizeof(int));

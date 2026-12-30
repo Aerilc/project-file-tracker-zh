@@ -42,7 +42,7 @@ public sealed class DetailsPanel : DockPanel
         _session = session;
         _notes = new NotesPanel(session);
 
-        _name.Style = Ui.Look("纯色");
+        _name.Style = Ui.Look("Plain");
         _name.MaxHeight = 66;
         var titles = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         titles.Children.Add(_name);
@@ -75,7 +75,7 @@ public sealed class DetailsPanel : DockPanel
 
         var switcher = new Grid();
         for (var i = 0; i < 3; i++) switcher.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        _notesChoice.Style = _historyChoice.Style = _previewChoice.Style = Ui.Look("标段");
+        _notesChoice.Style = _historyChoice.Style = _previewChoice.Style = Ui.Look("Segment");
         Grid.SetColumn(_historyChoice, 1);
         Grid.SetColumn(_previewChoice, 2);
         switcher.Children.Add(_notesChoice);
@@ -118,7 +118,7 @@ public sealed class DetailsPanel : DockPanel
         var waiting = item.Problem.StartsWith("等待中", StringComparison.Ordinal);
         _problem.Background = Ui.Colour(waiting ? "WarnSoft" : "LateSoft");
         _problemText.Foreground = Ui.Colour(waiting ? "WarnInk" : "LateInk");
-        _problemDot.Fill = Ui.Colour(waiting ? "即将" : "Accent");
+        _problemDot.Fill = Ui.Colour(waiting ? "Soon" : "Accent");
         _problem.Visibility = item.Problem.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         _open.IsEnabled = _show.IsEnabled = item.CanOpen;
         _actions.Children.Clear();

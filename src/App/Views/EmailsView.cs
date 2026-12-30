@@ -56,7 +56,7 @@ public sealed class EmailsView : DockPanel, IProjectView, ISelects
         _notes = new NotesPanel(session);
 
         _problems.Foreground = Ui.Colour("WarnInk");
-        var noticeDot = PanelParts.Swatch("即将", 7);
+        var noticeDot = PanelParts.Swatch("Soon", 7);
         noticeDot.VerticalAlignment = VerticalAlignment.Top;
         noticeDot.Margin = new Thickness(0, 6, 10, 0);
         var noticeBody = new DockPanel();
@@ -184,7 +184,7 @@ public sealed class EmailsView : DockPanel, IProjectView, ISelects
     private static bool NeedsDetails(Email mail) => mail.Direction is null || mail.MessageDate is null;
 
     private static FrameworkElement DetailsChip() =>
-        PanelParts.Chip("详情未填写", "WarnInk", "即将", "使用“设置邮件详情”来填写。它们从邮件中读取；由你核对。");
+        PanelParts.Chip("详情未填写", "WarnInk", "Soon", "使用“设置邮件详情”来填写。它们从邮件中读取；由你核对。");
 
     // ---- loading ----
 
@@ -228,7 +228,7 @@ public sealed class EmailsView : DockPanel, IProjectView, ISelects
             $"已收到 {all.Count(e => e.Direction == EmailDirection.Received)} 封") { FontSize = 15, FontWeight = FontWeights.Medium, Foreground = Ui.Colour("Muted") });
         var need = all.Count(NeedsDetails);
         _needs.Content = need == 0 ? PanelParts.Chip("详情已填写", "Muted", "Ok")
-            : PanelParts.Chip(need == 1 ? "1 封需要补充详情" : $"{need} 项需补充详情", "WarnInk", "即将", "发送/接收方向或日期未填写。");
+            : PanelParts.Chip(need == 1 ? "1 封需要补充详情" : $"{need} 项需补充详情", "WarnInk", "Soon", "发送/接收方向或日期未填写。");
 
         var today = DateOnly.FromDateTime(DateTime.Today);
         var monday = TimeService.Monday(today);
@@ -380,7 +380,7 @@ public sealed class EmailsView : DockPanel, IProjectView, ISelects
         }
         if (mail.FileStatus == ItemStatus.Missing)
         {
-            var gone = PanelParts.Chip("邮件文件缺失", "WarnInk", "即将");
+            var gone = PanelParts.Chip("邮件文件缺失", "WarnInk", "Soon");
             gone.Margin = new Thickness(0, 5, 0, 0);
             heading.Children.Add(gone);
         }

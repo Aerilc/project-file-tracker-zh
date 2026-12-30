@@ -57,7 +57,7 @@ public static class Glance
     {
         // Behind is shown in the signal orange itself; its text colour is a shade darker, for reading.
         if (ReferenceEquals(fill, LateInk)) fill = Ui.Colour("Accent");
-        else if (ReferenceEquals(fill, Ui.Colour("仪表"))) fill = Ui.Colour("Ink");
+        else if (ReferenceEquals(fill, Ui.Colour("Meter"))) fill = Ui.Colour("Ink");
         var share = Math.Clamp(percent / 100, 0, 1);
         var bar = new Grid { Height = height, Margin = new Thickness(0, 4, 0, 4), ClipToBounds = false };
         bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star) });

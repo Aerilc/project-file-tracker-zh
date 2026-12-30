@@ -23,7 +23,7 @@ public sealed class TimeService(SqliteConnection db, TimelineService timeline, T
 
     private static TimeEntry Map(SqliteConnection.DbRow r) => new(
         r.Long("Id"), r.LongOrNull("ProjectId"), r.LongOrNull("TaskId"), r.Text("TaskTitle"), r.DateOrNull("WorkDate")!.Value,
-        r.UtcOrNull("StartUtc"), r.UtcOrNull("EndUtc"), r.LongOrNull("分钟") is { } m ? (int)m : null, r.Text("备注"), r.Utc("RecordedAtUtc"));
+        r.UtcOrNull("StartUtc"), r.UtcOrNull("EndUtc"), r.LongOrNull("Minutes") is { } m ? (int)m : null, r.Text("Note"), r.Utc("RecordedAtUtc"));
 
     /// <summary>The timer running now, if any. Only one runs at a time.</summary>
     public TimeEntry? Running() =>

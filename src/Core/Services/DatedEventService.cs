@@ -9,7 +9,7 @@ public sealed class DatedEventService(SqliteConnection db, TimelineService timel
         db.Query("""
             SELECT d.*, EXISTS(SELECT 1 FROM DatedEvent c WHERE c.CorrectsId=d.Id) AS Corrected FROM DatedEvent d WHERE d.ProjectId=?
             """, r => new DatedEvent(r.Long("Id"), r.Long("ProjectId"), r.Text("类型"), r.DateOrNull("EnteredDate")!.Value,
-                r.Utc("RecordedAtUtc"), r.LongOrNull("TrackedFileId"), r.LongOrNull("CorrectsId"), r.Long("已更正") != 0), projectId)
+                r.Utc("RecordedAtUtc"), r.LongOrNull("TrackedFileId"), r.LongOrNull("CorrectsId"), r.Long("Corrected") != 0), projectId)
           .OrderByDescending(d => d.EnteredDate).ThenByDescending(d => d.Id).ToList();
 
     public long Add(long projectId, string kind, DateOnly date, string note = "", long? fileId = null, long? correctsId = null)

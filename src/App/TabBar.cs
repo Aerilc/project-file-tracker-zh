@@ -36,7 +36,7 @@ public sealed class TabBar : FrameworkElement
     public TabBar()
     {
         _children = new VisualCollection(this) { _knob };
-        _knob.Background = Ui.Colour("旋钮");
+        _knob.Background = Ui.Colour("Knob");
         _group = "标签页" + GetHashCode();
         Height = Tall + 2 * Pad;
         Focusable = false;
@@ -244,9 +244,9 @@ public sealed class TabBar : FrameworkElement
         if (ActualWidth <= 0 || ActualHeight <= 0) return;
         var rect = new Rect(0, 0, ActualWidth, ActualHeight);
         var shape = Squircle.Capsule(rect);
-        dc.DrawGeometry(Ui.Colour("轨道"), null, shape);
+        dc.DrawGeometry(Ui.Colour("Track"), null, shape);
         dc.PushClip(shape);
-        var shadow = Ui.Colour("阴影");
+        var shadow = Ui.Colour("Shadow");
         foreach (var (down, width, opacity) in new[] { (2.0, 4.0, 0.22), (1.0, 2.0, 0.45) })
         {
             dc.PushOpacity(opacity);

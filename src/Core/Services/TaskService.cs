@@ -10,8 +10,8 @@ public sealed class TaskService(SqliteConnection db, TimelineService timeline)
     internal TimeService? Time { get; set; }
 
     private static ProjectTask Map(SqliteConnection.DbRow r) => new(
-        r.Long("Id"), r.LongOrNull("ProjectId"), r.Text("标题"), r.Text("说明"), r.DateOrNull("DueDate"),
-        r.Enum<WorkStatus>("状态"), r.LongOrNull("MilestoneId"), r.Utc("RecordedAtUtc"), r.Text("GroupName"), r.Long("重要") != 0,
+        r.Long("Id"), r.LongOrNull("ProjectId"), r.Text("Title"), r.Text("Description"), r.DateOrNull("DueDate"),
+        r.Enum<WorkStatus>("Status"), r.LongOrNull("MilestoneId"), r.Utc("RecordedAtUtc"), r.Text("GroupName"), r.Long("Important") != 0,
         r.UtcOrNull("StartedUtc"), r.UtcOrNull("CompletedUtc"));
 
     private static List<ProjectTask> Order(IEnumerable<ProjectTask> tasks) =>

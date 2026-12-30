@@ -4,7 +4,7 @@ namespace ProjectFileTracker.Core.Services;
 public sealed class MilestoneService(SqliteConnection db, TimelineService timeline, TaskService tasks)
 {
     private static Milestone Map(SqliteConnection.DbRow r) => new(
-        r.Long("Id"), r.Long("ProjectId"), r.Text("Name"), (int)r.Long("百分比"), r.DateOrNull("TargetDate"), r.DateOrNull("ReachedDate"));
+        r.Long("Id"), r.Long("ProjectId"), r.Text("Name"), (int)r.Long("Percent"), r.DateOrNull("TargetDate"), r.DateOrNull("ReachedDate"));
 
     public List<Milestone> List(long projectId) =>
         db.Query("SELECT * FROM Milestone WHERE ProjectId=?", Map, projectId)

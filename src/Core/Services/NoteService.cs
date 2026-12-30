@@ -4,7 +4,7 @@ namespace ProjectFileTracker.Core.Services;
 public sealed class NoteService(SqliteConnection db, TimelineService timeline)
 {
     private static Note Map(SqliteConnection.DbRow r) => new(
-        r.Long("Id"), r.Long("ProjectId"), r.Enum<TargetType>("TargetType"), r.Long("TargetId"), r.Text("正文"),
+        r.Long("Id"), r.Long("ProjectId"), r.Enum<TargetType>("TargetType"), r.Long("TargetId"), r.Text("Body"),
         r.Utc("RecordedAtUtc"), r.LongOrNull("CorrectsNoteId"));
 
     public Note Add(long projectId, TargetType type, long targetId, string body, long? correctsNoteId = null)

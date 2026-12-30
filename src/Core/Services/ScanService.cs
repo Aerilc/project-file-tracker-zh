@@ -396,8 +396,8 @@ public sealed class ScanService(SqliteConnection db, TimelineService timeline, P
 
     private static MatchPromptRow MapPrompt(SqliteConnection.DbRow r) => new(
         r.Long("Id"), r.Long("ProjectId"), r.Long("IsFolder") != 0, r.Long("MissingId"), r.Text("CandidatePath"),
-        r.Text("CandidateVolumeSerial"), r.Text("CandidateFileId"), r.TextOrNull("CandidateSha256"), r.Text("原因"),
-        r.Enum<PromptStatus>("状态"));
+        r.Text("CandidateVolumeSerial"), r.Text("CandidateFileId"), r.TextOrNull("CandidateSha256"), r.Text("Reason"),
+        r.Enum<PromptStatus>("Status"));
 
     internal List<MatchPromptRow> Prompts(long projectId) =>
         db.Query("SELECT * FROM MatchPrompt WHERE ProjectId=? ORDER BY Id", MapPrompt, projectId);

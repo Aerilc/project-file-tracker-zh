@@ -40,25 +40,25 @@ public sealed class SearchView : DockPanel
 
         _grid.Columns.Add(new DataGridTemplateColumn
         {
-            Header = "Name", CellTemplate = Ui.Template("NameCell"), SortMemberPath = "Name",
+            Header = "名称", CellTemplate = Ui.Template("NameCell"), SortMemberPath = "Name",
             Width = new DataGridLength(2, DataGridLengthUnitType.Star), MinWidth = 200
         });
         _grid.Columns.Add(new DataGridTemplateColumn
         {
-            Header = "项目", CellTemplate = ProjectCell(), SortMemberPath = "项目", Width = new DataGridLength(190), MinWidth = 120
+            Header = "项目", CellTemplate = ProjectCell(), SortMemberPath = "Project", Width = new DataGridLength(190), MinWidth = 120
         });
         // Where an item lives is a path, so it is in mono.
-        var where = Ui.Column("位置", "位置", 200, "CellMuted");
+        var where = Ui.Column("位置", "Where", 200, "CellMuted");
         where.MinWidth = 110;
         where.ElementStyle = new Style(typeof(TextBlock), Ui.Look("CellMuted"))
         {
             Setters = { new Setter(TextBlock.FontFamilyProperty, Ui.Font("MonoFont")), new Setter(TextBlock.FontSizeProperty, 11.5) }
         };
         _grid.Columns.Add(where);
-        var found = Ui.Column("所在位置", "匹配", 0, "CellMuted");
+        var found = Ui.Column("所在位置", "Match", 0, "CellMuted");
         found.CellStyle = new Style(typeof(DataGridCell), Ui.Look(typeof(DataGridCell)))
         {
-            Setters = { new Setter(FrameworkElement.ToolTipProperty, new Binding("匹配")) }
+            Setters = { new Setter(FrameworkElement.ToolTipProperty, new Binding("Match")) }
         };
         _grid.Columns.Add(found);
         _grid.Background = Brushes.Transparent;
@@ -93,7 +93,7 @@ public sealed class SearchView : DockPanel
     {
         var panel = new FrameworkElementFactory(typeof(DockPanel));
         panel.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-        panel.SetBinding(FrameworkElement.ToolTipProperty, new Binding("项目"));
+        panel.SetBinding(FrameworkElement.ToolTipProperty, new Binding("Project"));
         var swatch = new FrameworkElementFactory(typeof(SquircleBorder));
         swatch.SetValue(FrameworkElement.WidthProperty, 9.0);
         swatch.SetValue(FrameworkElement.HeightProperty, 9.0);
@@ -103,7 +103,7 @@ public sealed class SearchView : DockPanel
         swatch.SetValue(DockPanel.DockProperty, System.Windows.Controls.Dock.Left);
         panel.AppendChild(swatch);
         var code = new FrameworkElementFactory(typeof(TextBlock));
-        code.SetBinding(TextBlock.TextProperty, new Binding("代码"));
+        code.SetBinding(TextBlock.TextProperty, new Binding("Code"));
         code.SetValue(TextBlock.FontFamilyProperty, Ui.Font("MonoFont"));
         code.SetValue(TextBlock.FontSizeProperty, 11.5);
         code.SetValue(TextBlock.FontWeightProperty, FontWeights.Medium);
@@ -113,7 +113,7 @@ public sealed class SearchView : DockPanel
         code.SetValue(DockPanel.DockProperty, System.Windows.Controls.Dock.Left);
         panel.AppendChild(code);
         var name = new FrameworkElementFactory(typeof(TextBlock));
-        name.SetBinding(TextBlock.TextProperty, new Binding("项目"));
+        name.SetBinding(TextBlock.TextProperty, new Binding("Project"));
         name.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
         name.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
         name.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
@@ -133,7 +133,7 @@ public sealed class SearchView : DockPanel
         _summary.Text = result.More
             ? $"\"{query}\" 的前 {rows.Count} 个结果"
             : $"{rows.Count} 个结果{(rows.Count == 1 ? "" : "s")}，搜索 \"{query}\"";
-        _count.Content = result.More ? PanelParts.Chip("继续输入以缩小范围", "WarnInk", "即将") : null;
+        _count.Content = result.More ? PanelParts.Chip("继续输入以缩小范围", "WarnInk", "Soon") : null;
     }
 
     public void FocusResults()

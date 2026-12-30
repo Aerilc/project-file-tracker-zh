@@ -36,10 +36,10 @@ public sealed class MatchDialog : Window
         {
             Setters = { new Setter(TextBlock.FontFamilyProperty, Ui.Font("MonoFont")), new Setter(TextBlock.FontSizeProperty, 12.0) }
         };
-        _candidates.Columns.Add(Column("找到的项", "路径", 0, mono));
-        _candidates.Columns.Add(Column("大小", "大小", 84, monoMuted));
-        _candidates.Columns.Add(Column("Windows 最后修改时间", "修改时间", 150, monoMuted));
-        _candidates.Columns.Add(Column("推荐原因", "原因", 260, Ui.Look("CellMuted")));
+        _candidates.Columns.Add(Column("找到的项", "Path", 0, mono));
+        _candidates.Columns.Add(Column("大小", "Size", 84, monoMuted));
+        _candidates.Columns.Add(Column("Windows 最后修改时间", "Modified", 150, monoMuted));
+        _candidates.Columns.Add(Column("推荐原因", "Reason", 260, Ui.Look("CellMuted")));
 
         var panel = new DockPanel();
         var intro = Ui.Muted("应用已知的一项不见了，并找到了一项与之相似的。它是同一项被移动或重命名了吗？", 12.5);

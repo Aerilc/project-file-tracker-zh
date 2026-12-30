@@ -453,7 +453,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
         var star = Ui.IconButton(task.Important ? StarFilled : Star, task.Important ? "重要。点击移除星标。" : "标记为重要",
             () => Change(() => _session.Tracker.Tasks.SetImportant(task.Id, !task.Important), task.Id));
         star.Width = star.Height = 30;
-        star.Foreground = task.Important ? Ui.Colour("即将") : Ui.Colour("Faint");
+        star.Foreground = task.Important ? Ui.Colour("Soon") : Ui.Colour("Faint");
         Grid.SetColumn(star, 5);
         grid.Children.Add(star);
 
@@ -547,7 +547,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
     private void Mark()
     {
         foreach (var (id, row) in _rows)
-            if (row.Child is SquircleBorder face) face.Background = id == _selected ? Ui.Colour("已选") : Brushes.Transparent;
+            if (row.Child is SquircleBorder face) face.Background = id == _selected ? Ui.Colour("Chosen") : Brushes.Transparent;
     }
 
     /// <summary>Up and Down move through the list, Space ticks a task off, Enter edits its title, Delete deletes it.</summary>
@@ -695,7 +695,7 @@ public sealed class TasksView : DockPanel, IProjectView, IAllProjects, ISelects
             {
                 // "等待中" alone keeps the five on one line in the details panel; the tooltip has the full words.
                 Content = s == WorkStatus.Waiting ? "等待中" : TaskService.Words(s), ToolTip = TaskService.Words(s),
-                Style = Ui.Look("标段"), GroupName = "TaskStatus", IsChecked = task.Status == s, FontSize = 12
+                Style = Ui.Look("Segment"), GroupName = "TaskStatus", IsChecked = task.Status == s, FontSize = 12
             };
             var status = s;
             button.Checked += (_, _) => { if (!_building) Ui.Try(() => SetStatus(task.Id, status)); };

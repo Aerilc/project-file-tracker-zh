@@ -25,7 +25,7 @@ public sealed class ToolStrip : StackPanel
         Orientation = Orientation.Horizontal;
         VerticalAlignment = VerticalAlignment.Center;
 
-        New = Ui.Button("", newMenu, "次要");
+        New = Ui.Button("", newMenu, "Secondary");
         New.Content = Words(Plus, "New", Down);
         New.MinHeight = 38;
         New.Height = 38;

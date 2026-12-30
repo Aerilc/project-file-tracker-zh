@@ -6,11 +6,11 @@ public sealed class FileService(SqliteConnection db)
     private static TrackedFile MapFile(SqliteConnection.DbRow r) => new(
         r.Long("Id"), r.Long("ProjectId"), r.LongOrNull("FolderId"), r.Text("CurrentPath"), r.Text("FileName"),
         r.Text("VolumeSerial"), r.Text("FileId"), r.Long("SizeBytes"), r.Utc("WindowsCreatedUtc"), r.Utc("WindowsModifiedUtc"),
-        r.TextOrNull("Sha256"), r.Enum<ItemStatus>("状态"), r.Utc("LinkedAt"), r.Utc("LastSeenAt"));
+        r.TextOrNull("Sha256"), r.Enum<ItemStatus>("Status"), r.Utc("LinkedAt"), r.Utc("LastSeenAt"));
 
     private static Folder MapFolder(SqliteConnection.DbRow r) => new(
         r.Long("Id"), r.Long("ProjectId"), r.Text("CurrentPath"), r.Text("RelativePath"), r.Text("VolumeSerial"), r.Text("FileId"),
-        r.Enum<FolderRole>("角色"), r.Enum<ItemStatus>("状态"), r.Utc("WindowsCreatedUtc"), r.Utc("LinkedAt"));
+        r.Enum<FolderRole>("Role"), r.Enum<ItemStatus>("Status"), r.Utc("WindowsCreatedUtc"), r.Utc("LinkedAt"));
 
     public List<TrackedFile> Files(long projectId) =>
         db.Query("SELECT * FROM TrackedFile WHERE ProjectId=? ORDER BY CurrentPath", MapFile, projectId);

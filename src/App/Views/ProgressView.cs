@@ -406,7 +406,7 @@ public sealed class ProgressView : DockPanel, IProjectView, IAllProjects, ISelec
     private void Mark()
     {
         foreach (var (id, row) in _rows)
-            if (row.Child is SquircleBorder face) face.Background = id == _selected ? Ui.Colour("已选") : Brushes.Transparent;
+            if (row.Child is SquircleBorder face) face.Background = id == _selected ? Ui.Colour("Chosen") : Brushes.Transparent;
         _shares.Chosen = _selected;
     }
 

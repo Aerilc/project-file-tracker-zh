@@ -96,7 +96,7 @@ public sealed class TimesheetView : DockPanel, IProjectView, IAllProjects
         var segments = new StackPanel { Orientation = Orientation.Horizontal };
         foreach (var r in Enum.GetValues<Range>())
         {
-            var button = new RadioButton { Content = r.ToString(), Style = Ui.Look("标段"), GroupName = "TimesheetRange", IsChecked = r == _range, FontSize = 12.5, MinWidth = 56 };
+            var button = new RadioButton { Content = r.ToString(), Style = Ui.Look("Segment"), GroupName = "TimesheetRange", IsChecked = r == _range, FontSize = 12.5, MinWidth = 56 };
             var range = r;
             button.Checked += (_, _) => { if (!_syncing) Ui.Try(() => ShowRange(range)); };
             _ranges[r] = button;
@@ -263,7 +263,7 @@ public sealed class TimesheetView : DockPanel, IProjectView, IAllProjects
             { FontSize = 11.5, FontFamily = Ui.Font("MonoFont"), Foreground = Ui.Colour("Faint") });
         _bar.Content = new BulletBar
         {
-            Done = share, FillKey = "仪表", Behind = false, BarHeight = 6, TipTitle = "工作时间",
+            Done = share, FillKey = "Meter", Behind = false, BarHeight = 6, TipTitle = "工作时间",
             TipDetail = $"已记录 {capacity:0.#} 小时的 {share:0}%"
         };
         _hours.Content = $"每周 {t.HoursPerWeek:0.##} 小时…";
@@ -466,7 +466,7 @@ public sealed class TimesheetView : DockPanel, IProjectView, IAllProjects
             if (day != _day && day != Today) continue;
             var band = new SquircleBorder
             {
-                Background = Ui.Colour(day == _day ? "已选" : "NowSoft"), CornerRadius = new CornerRadius(12), Margin = new Thickness(2, 0, 2, 0)
+                Background = Ui.Colour(day == _day ? "Chosen" : "NowSoft"), CornerRadius = new CornerRadius(12), Margin = new Thickness(2, 0, 2, 0)
             };
             Grid.SetRowSpan(band, grid.RowDefinitions.Count);
             Panel.SetZIndex(band, -1);
@@ -759,7 +759,7 @@ public sealed class TimesheetView : DockPanel, IProjectView, IAllProjects
         var level = YearDays.Level(minutes, HoursPerDay * 60);
         if (level == 0) return Ui.Colour(strong ? "DotOff" : "Sunk");
         var opacity = strong ? YearDays.Strengths[level - 1] : new[] { 0.12, 0.22, 0.34, 0.5 }[level - 1];
-        var brush = new SolidColorBrush(((SolidColorBrush)Ui.Colour("仪表")).Color) { Opacity = opacity };
+        var brush = new SolidColorBrush(((SolidColorBrush)Ui.Colour("Meter")).Color) { Opacity = opacity };
         brush.Freeze();
         return brush;
     }

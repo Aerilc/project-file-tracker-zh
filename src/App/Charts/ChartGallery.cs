@@ -20,15 +20,15 @@ public sealed class ChartGallery : Window
 
     private static readonly Sample[] Projects =
     {
-        new("示例变电站升级", "SS", "工程", "项目1", 62, 143, 38, 46, 7, 1, "14 h 30", "设计审批", "今天",
+        new("示例变电站升级", "SS", "工程", "Project1", 62, 143, 38, 46, 7, 1, "14 h 30", "设计审批", "今天",
             new[] { (88, "已收到输入", MilestoneMark.Reached), (110, "设计审批", MilestoneMark.DueSoon), (129, "图纸已发布", MilestoneMark.Coming), (143, "交接", MilestoneMark.Coming) }),
-        new("泵站改造", "PS", "工程", "项目2", 13, 164, 72, 70, 4, 0, "9 h 15", "出厂测试", "8 Jan",
+        new("泵站改造", "PS", "工程", "Project2", 13, 164, 72, 70, 4, 0, "9 h 15", "出厂测试", "8 Jan",
             new[] { (29, "启动", MilestoneMark.Reached), (73, "设计冻结", MilestoneMark.Reached), (129, "出厂测试", MilestoneMark.Coming), (164, "调试", MilestoneMark.Coming) }),
         new("电缆路由勘测", "CR", "勘测", "Project3", 34, 121, 91, 85, 2, 0, "5 h", "已发布报告", "23 Dec",
             new[] { (52, "路线走查", MilestoneMark.Reached), (87, "报告草稿", MilestoneMark.Reached), (113, "已发布报告", MilestoneMark.DueSoon) }),
-        new("控制柜接线", "CP", "工程", "项目4", 90, 199, 15, 28, 12, 3, "3 h 30", "配电盘布局", "4 Jan",
+        new("控制柜接线", "CP", "工程", "Project4", 90, 199, 15, 28, 12, 3, "3 h 30", "配电盘布局", "4 Jan",
             new[] { (101, "输入资料", MilestoneMark.Late), (125, "配电盘布局", MilestoneMark.Coming), (157, "接线图", MilestoneMark.Coming), (199, "交接", MilestoneMark.Coming) }),
-        new("办公室照明研究", "OL", "研究", "项目5", 132, 178, 0, 0, 6, 0, "0 h", "启动", "11 Jan",
+        new("办公室照明研究", "OL", "研究", "Project5", 132, 178, 0, 0, 6, 0, "0 h", "启动", "11 Jan",
             new[] { (132, "启动", MilestoneMark.Coming), (178, "研究已发布", MilestoneMark.Coming) }),
     };
 
@@ -300,8 +300,8 @@ public sealed class ChartGallery : Window
 
         var perDay = new (string Key, double[] Hours)[]
         {
-            ("项目1", new[] { 3, 2.5, 4, 3.5, 1.5, 0, 0 }), ("项目2", new[] { 2, 3, 1.5, 1.75, 1, 0, 0 }),
-            ("Project3", new[] { 1, 1, 1.5, 1, .5, 0, 0 }), ("项目4", new[] { 0, 1, 1, 1.5, 0, 0, 0 }),
+            ("Project1", new[] { 3, 2.5, 4, 3.5, 1.5, 0, 0 }), ("Project2", new[] { 2, 3, 1.5, 1.75, 1, 0, 0 }),
+            ("Project3", new[] { 1, 1, 1.5, 1, .5, 0, 0 }), ("Project4", new[] { 0, 1, 1, 1.5, 0, 0, 0 }),
         };
         var monday = new DateTime(2026, 12, 14);
         var time = new DotColumns
@@ -393,7 +393,7 @@ public sealed class ChartGallery : Window
         chart.ProjectClicked += id => Clicked($"项目 {id}");
         chart.MilestoneClicked += id => Clicked($"里程碑 {id}");
         var legend = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-        foreach (var (key, word) in new[] { ("Ink", "已达成"), ("即将", "即将到期"), ("Accent", "Late"), ("", "即将到来") })
+        foreach (var (key, word) in new[] { ("Ink", "已达成"), ("Soon", "即将到期"), ("Accent", "Late"), ("", "即将到来") })
         {
             legend.Children.Add(new SquircleBorder
             {
@@ -468,7 +468,7 @@ public sealed class ChartGallery : Window
             Rows = new[]
             {
                 new ScheduleRow(21, "现场勘测", "勘测", "Project3", new DateTime(2026, 11, 2), null, 20, 0, Array.Empty<ChartMilestone>()),
-                new ScheduleRow(22, "接地研究", "研究", "项目4", new DateTime(2026, 10, 12), new DateTime(2027, 1, 29), 52, 49,
+                new ScheduleRow(22, "接地研究", "研究", "Project4", new DateTime(2026, 10, 12), new DateTime(2027, 1, 29), 52, 49,
                     new[] { new ChartMilestone(23, "已发布报告", new DateTime(2027, 1, 29), MilestoneMark.Coming) }),
             }
         };

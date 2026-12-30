@@ -13,7 +13,7 @@ public sealed class ProjectService(SqliteConnection db, TimelineService timeline
     public static readonly string[] ProjectTypes = { "工程", "投标", "其他" };
 
     private static Project Map(SqliteConnection.DbRow r) => new(
-        r.Long("Id"), r.Text("Name"), r.Text("RootPath"), r.Text("说明"), r.Text("ProjectType"), r.Utc("CreatedRecordedAt"));
+        r.Long("Id"), r.Text("Name"), r.Text("RootPath"), r.Text("Description"), r.Text("ProjectType"), r.Utc("CreatedRecordedAt"));
 
     public List<Project> List() => db.Query("SELECT * FROM Project WHERE RemovedAt IS NULL ORDER BY Name COLLATE NOCASE", Map);
     public Project Get(long id) => db.Query("SELECT * FROM Project WHERE Id=?", Map, id).Single();

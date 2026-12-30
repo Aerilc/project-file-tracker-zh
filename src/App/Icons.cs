@@ -85,7 +85,7 @@ public static class Icons
         inside.Children.Add(new GeometryDrawing(Theme("FolderBack"), null, FolderBack));
         if (hasFiles)
         {
-            inside.Children.Add(new GeometryDrawing(Theme("纸张"), null, FolderSheet));
+            inside.Children.Add(new GeometryDrawing(Theme("Paper"), null, FolderSheet));
             var line = new Pen(Theme("PaperLine"), 2.4) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
             line.Freeze();
             inside.Children.Add(new GeometryDrawing(null, line, Frozen(new LineGeometry(new Point(18, 17), new Point(46, 17)))));
@@ -98,7 +98,7 @@ public static class Icons
         front.Freeze();
         inside.Children.Add(new GeometryDrawing(front, null, FolderFront));
         var lip = new DrawingGroup { ClipGeometry = FolderFront };
-        var highlight = new Pen(Theme("纸张", Themes.Dark ? 0.14 : 0.9), 1.6);
+        var highlight = new Pen(Theme("Paper", Themes.Dark ? 0.14 : 0.9), 1.6);
         highlight.Freeze();
         lip.Children.Add(new GeometryDrawing(null, highlight, Frozen(new LineGeometry(new Point(2, 15.3), new Point(76, 15.3)))));
         inside.Children.Add(lip);
