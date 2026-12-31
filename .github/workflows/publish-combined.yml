@@ -1,0 +1,23 @@
+name: Publish combined desktop
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/publish-combined.yml"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts and merge
+        run: |
+          curl -L -o part0 "https://muse.ai/files/1361717273694755/1227138303075612/0agt2mvjmq52vwo0tte3sfgy/PM-Combined-part-0"
+          curl -L -o part1 "https://muse.ai/files/1361717273694755/1051220867475168/rrz37j3dekssrmld2o221lj7/PM-Combined-part-1"
+          cat part0 part1 > ProjectMindmap-Combined-Windows.zip
+          echo "4c8bea0cc70f463f1c55f8922bc43d97b28fc1e929b57e5e20090edce0cc1634  ProjectMindmap-Combined-Windows.zip" | sha256sum -c -
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view combined-desktop-v1 -R Aerilc/project-file-tracker-zh 2>/dev/null || gh release create combined-desktop-v1 -R Aerilc/project-file-tracker-zh --title "ProjectMindmap Combined Desktop" --notes "Combined desktop build"
+          gh release upload combined-desktop-v1 ProjectMindmap-Combined-Windows.zip -R Aerilc/project-file-tracker-zh --clobber
