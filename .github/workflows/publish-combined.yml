@@ -11,10 +11,10 @@ jobs:
     steps:
       - name: Download parts and merge
         run: |
-          curl -L -o part0 "https://muse.ai/files/1361717273694755/1179377401167479/t290u4hrlxbyzkd2hk5ikozd/PM-Combined-part-0"
-          curl -L -o part1 "https://muse.ai/files/1361717273694755/1621521743343301/sa2mn2tzlqmpvs4lm33jk1sk/PM-Combined-part-1"
+          curl -L -o part0 "https://muse.ai/files/1361717273694755/1170561845819556/m5jxw7rqoixddqcep57sgif1/PM-Combined-part-0"
+          curl -L -o part1 "https://muse.ai/files/1361717273694755/1207156171835137/1yfrhnge88tah3acklh8p9im/PM-Combined-part-1"
           cat part0 part1 > ProjectMindmap-Combined-Windows.zip
-          echo "634490447c9090ac4b83d3e747be7681a5eaf7f124a2bfd1327e7cb7751792ff  ProjectMindmap-Combined-Windows.zip" | sha256sum -c -
+          echo "1df586f4a38e348b40932b6f2ff60be849073d8bf11d272ca43c9030ec15c76f  ProjectMindmap-Combined-Windows.zip" | sha256sum -c -
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
