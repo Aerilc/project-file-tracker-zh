@@ -11,11 +11,11 @@ jobs:
     steps:
       - name: Download parts and merge
         run: |
-          curl -L -o part0 "https://muse.ai/files/1361717273694755/2585900898568835/un8m434svpc6bbi3262psyx6/PM-Combined-part-0"
-          curl -L -o part1 "https://muse.ai/files/1361717273694755/2756685354780434/rwxwqw1th45x8dxhtobmc911/PM-Combined-part-1"
-          curl -L -o part2 "https://muse.ai/files/1361717273694755/1699003095227060/hca1v1ok50v68m62v292vehy/PM-Combined-part-2"
+          curl -L -o part0 "https://muse.ai/files/1361717273694755/1230197052786596/cal9hgwr5icl9p9jkr4ly6ch/PM-Combined-part-0"
+          curl -L -o part1 "https://muse.ai/files/1361717273694755/2155237178435554/fvshkpeb72grzf5e68fytue7/PM-Combined-part-1"
+          curl -L -o part2 "https://muse.ai/files/1361717273694755/1874007437149468/31257ngntd6p6nv1fefpf62w/PM-Combined-part-2"
           cat part0 part1 part2 > ProjectMindmap-Combined-Windows.zip
-          echo "124639f8e910b4c0f8f453fc0f53b389e35c0782725298620a91b484093628b6  ProjectMindmap-Combined-Windows.zip" | sha256sum -c -
+          echo "eca63a6f7f5b42ed71601729da0b9c0b7ad018665b988abb24247438b979ed3f  ProjectMindmap-Combined-Windows.zip" | sha256sum -c -
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
